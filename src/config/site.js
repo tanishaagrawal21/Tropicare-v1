@@ -4,6 +4,9 @@ export const siteConfig = {
   description: "Tropicare – refreshing beverages made with care.",
   nav: [
     { label: "Home", href: "/" },
+    { label: "Service", href: "/services" },
+    { label: "Products", href: "/products" },
+    { label: "About Us", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
 };
