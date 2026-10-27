@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Tropicare
 
-## Getting Started
+Website for Tropicare beverages: company and product pages plus a contact form that saves enquiries to Supabase.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Next.js 16** (App Router, JavaScript) – pages, SEO and server actions
+- **Tailwind CSS v4** – styling
+- **Supabase** (Postgres) – stores contact form enquiries
+- **Vercel** – hosting, plus a daily cron that keeps the free Supabase project awake
+
+## Project structure
+
+```
+src/
+  app/                  Routes only: each folder with page.js is a URL
+    layout.js           Wraps every page; site-wide SEO metadata
+    page.js             Home page  (/)
+    services/           Services, lines and machinery  (/services)
+    products/           Product portfolio  (/products)
+    about/              About Us  (/about)
+    contact/            Contact page  (/contact)
+    api/keep-alive/     Daily cron endpoint  (/api/keep-alive)
+  actions/              Server actions (code that runs on form submit)
+  components/           Reusable UI pieces
+    layout/             Header, NavMenu (active link + mobile menu), Footer
+    sections/           Home page sections (Hero, Capabilities, QualityPolicy…)
+    ui/                 Container, ButtonLink, SectionHeading
+    illustrations/      Bottle SVG used in the hero and product cards
+    forms/              ContactForm
+  config/site.js        Business name, description, nav links, contact details
+  data/                 Production lines and product range content
+  lib/supabase.js       Server-only Supabase client
+public/                 Logo files and other static assets
+vercel.json             Cron schedule
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Where new things go:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- New page → `src/app/<name>/page.js`
+- New page → also add it to `nav` in `src/config/site.js`
+- Header, footer → `src/components/layout/`
+- Buttons, cards, containers → `src/components/ui/`
+- Home page sections (hero, stats…) → `src/components/sections/`
+- Product list and other content → `src/data/`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Design
 
-## Learn More
+- Colours are tokens in `src/app/globals.css` (`brand`, `brand-deep`, `brand-soft`, `mist`, `juice`, `ink`, `muted`, `line`), used as Tailwind classes like `bg-brand` or `text-muted`.
+- Fonts (set in `layout.js`): Rozha One for headings (`font-display`), Hanken Grotesk for body text, Doto for small dot-matrix labels (`font-code`), styled like batch codes printed on bottles.
 
-To learn more about Next.js, take a look at the following resources:
+## Setup
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. `npm install`
+2. Copy `.env.example` to `.env.local` and fill in the values (Supabase → Project Settings → API Keys).
+3. `npm run dev` and open http://localhost:3000
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Database
 
-## Deploy on Vercel
+Supabase table used by the contact form:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```sql
+create table public.contact_submissions (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  name text not null,
+  email text not null,
+  phone text,
+  message text not null
+);
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+alter table public.contact_submissions enable row level security;
+```
+
+RLS is on with no policies, so only the server (using the secret key) can read or write it.
+
+## Scripts
+
+- `npm run dev` – start the dev server
+- `npm run build` – production build
+- `npm run lint` – check code for problems
