@@ -1,20 +1,16 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Doto, Hanken_Grotesk, Rozha_One } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// Display serif echoes the logo; Doto is the dot-matrix "batch code" face for small labels
+const rozha = Rozha_One({ variable: "--font-rozha", weight: "400", subsets: ["latin"] });
+const hanken = Hanken_Grotesk({ variable: "--font-hanken", subsets: ["latin"] });
+const doto = Doto({ variable: "--font-doto", weight: ["700", "900"], subsets: ["latin"] });
 
 export const metadata = {
-  title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
+  title: { default: `${siteConfig.name} Beverages`, template: `%s | ${siteConfig.name}` },
   description: siteConfig.description,
 };
 
@@ -22,11 +18,12 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${rozha.variable} ${hanken.variable} ${doto.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Header />
-        {children}
+        <div className="flex-1">{children}</div>
+        <Footer />
       </body>
     </html>
   );
