@@ -1,20 +1,21 @@
+import Image from "next/image";
 import Link from "next/link";
-import { siteConfig } from "@/config/site";
+import { Suspense } from "react";
+import Container from "@/components/ui/Container";
+import NavMenu from "./NavMenu";
 
-// Plain nav for now; styled with the logo and theme in the UI step
 export default function Header() {
   return (
-    <header className="flex flex-wrap items-center justify-between gap-4 border-b p-4">
-      <Link href="/" className="text-xl font-bold">
-        {siteConfig.name}
-      </Link>
-      <nav className="flex flex-wrap gap-4">
-        {siteConfig.nav.map((item) => (
-          <Link key={item.href} href={item.href} className="hover:underline">
-            {item.label}
-          </Link>
-        ))}
-      </nav>
+    <header className="sticky top-0 z-40 border-b border-line/70 bg-white/90 backdrop-blur">
+      <Container className="relative flex h-18 items-center justify-between gap-6">
+        <Link href="/" aria-label="Tropicare Beverages home" className="shrink-0">
+          <Image src="/logo.png" alt="Tropicare Beverages" width={1151} height={205} loading="eager" className="h-8 w-auto sm:h-9" />
+        </Link>
+        {/* NavMenu reads the URL; Suspense keeps future dynamic routes prerenderable */}
+        <Suspense>
+          <NavMenu />
+        </Suspense>
+      </Container>
     </header>
   );
 }
