@@ -1,7 +1,7 @@
-import ContactForm from "./contact-form";
+import ContactForm from "@/components/forms/ContactForm";
 
 export const metadata = {
-  title: "Contact Us | Tropicare",
+  title: "Contact Us",
   description: "Get in touch with Tropicare for orders, distribution and enquiries.",
 };
 

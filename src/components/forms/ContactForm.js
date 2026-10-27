@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { submitContact } from "./actions";
+import { submitContact } from "@/actions/contact";
 
 export default function ContactForm() {
   const [state, formAction, pending] = useActionState(submitContact, null);
