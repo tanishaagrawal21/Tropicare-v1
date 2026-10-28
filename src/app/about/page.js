@@ -1,13 +1,27 @@
+import AboutStory from "@/components/sections/AboutStory";
+import Principles from "@/components/sections/Principles";
+import QualityReport from "@/components/sections/QualityReport";
+import QuoteCta from "@/components/sections/QuoteCta";
+import PageHeader from "@/components/ui/PageHeader";
+
 export const metadata = {
   title: "About Us",
-  description: "Meet Tropicare, a beverage co-packer in India: our story, quality process, vision and mission.",
+  description:
+    "Tropicare Beverages is one of India's earliest chunk-based beverage co-packers. Our story, our 12-check quality process, and our vision and mission.",
 };
 
 export default function AboutPage() {
   return (
-    <main className="p-8">
-      <h1 className="text-3xl font-bold">About Us</h1>
-      {/* Sections: our story + photos, quality process (12-step lab testing before every batch), vision / mission / goals */}
+    <main>
+      <PageHeader
+        eyebrow="About us"
+        title="Among the first in India to bottle fruit chunks."
+        intro="We make drinks for other brands, on our own lines, and test every batch before it leaves the plant."
+      />
+      <AboutStory />
+      <QualityReport />
+      <Principles />
+      <QuoteCta />
     </main>
   );
 }
