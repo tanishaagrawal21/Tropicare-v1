@@ -25,7 +25,7 @@ src/
   components/           Reusable UI pieces
     layout/             Header, NavMenu (active link + mobile menu), Footer
     sections/           Home page sections (Hero, Capabilities, QualityPolicy…)
-    ui/                 Container, ButtonLink, SectionHeading
+    ui/                 Container, ButtonLink, SectionHeading, PageHeader
     illustrations/      Bottle SVG used in the hero and product cards
     forms/              ContactForm
   config/site.js        Business name, description, nav links, contact details
@@ -64,6 +64,7 @@ create table public.contact_submissions (
   id bigint generated always as identity primary key,
   created_at timestamptz not null default now(),
   name text not null,
+  firm_name text not null,
   email text not null,
   phone text,
   message text not null
@@ -73,6 +74,13 @@ alter table public.contact_submissions enable row level security;
 ```
 
 RLS is on with no policies, so only the server (using the secret key) can read or write it.
+
+Migration for databases created before `firm_name` existed (fills old rows with an empty value, then makes the column required for new rows):
+
+```sql
+alter table public.contact_submissions add column firm_name text not null default '';
+alter table public.contact_submissions alter column firm_name drop default;
+```
 
 ## Scripts
 

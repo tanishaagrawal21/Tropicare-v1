@@ -2,35 +2,46 @@
 
 import { supabase } from "@/lib/supabase";
 
+const SUCCESS = "Thanks, we've received your enquiry. Our team will get back to you soon.";
+
 export async function submitContact(prevState, formData) {
   // Honeypot: hidden field only bots fill in
   if (formData.get("website")) {
-    return { ok: true, message: "Thanks! We'll get back to you soon." };
+    return { ok: true, message: SUCCESS };
   }
 
-  const name = String(formData.get("name") ?? "").trim();
-  const email = String(formData.get("email") ?? "").trim();
-  const phone = String(formData.get("phone") ?? "").trim();
-  const message = String(formData.get("message") ?? "").trim();
+  const values = {
+    name: String(formData.get("name") ?? "").trim(),
+    firm: String(formData.get("firm") ?? "").trim(),
+    email: String(formData.get("email") ?? "").trim(),
+    phone: String(formData.get("phone") ?? "").trim(),
+    message: String(formData.get("message") ?? "").trim(),
+  };
+  // Errors send the values back so the form can refill what the visitor typed
+  const fail = (message) => ({ ok: false, message, values });
 
-  if (!name || !email || !message) {
-    return { ok: false, message: "Please fill in your name, email and message." };
+  if (!values.name || !values.firm || !values.email || !values.message) {
+    return fail("Please fill in your name, firm name, email and message.");
   }
-  if (!/^\S+@\S+\.\S+$/.test(email)) {
-    return { ok: false, message: "Please enter a valid email address." };
+  if (!/^\S+@\S+\.\S+$/.test(values.email)) {
+    return fail("Please enter a valid email address, like name@company.com.");
   }
-  if (name.length > 100 || phone.length > 20 || message.length > 2000) {
-    return { ok: false, message: "Some fields are too long." };
+  if (values.name.length > 100 || values.firm.length > 150 || values.phone.length > 20 || values.message.length > 2000) {
+    return fail("Some fields are too long. Please shorten them and send again.");
   }
 
-  const { error } = await supabase
-    .from("contact_submissions")
-    .insert({ name, email, phone: phone || null, message });
+  const { error } = await supabase.from("contact_submissions").insert({
+    name: values.name,
+    firm_name: values.firm,
+    email: values.email,
+    phone: values.phone || null,
+    message: values.message,
+  });
 
   if (error) {
     console.error("Contact insert failed:", error.message);
-    return { ok: false, message: "Something went wrong. Please try again." };
+    return fail("Your enquiry couldn't be sent. Please try again in a minute.");
   }
 
-  return { ok: true, message: "Thanks! We'll get back to you soon." };
+  return { ok: true, message: SUCCESS };
 }

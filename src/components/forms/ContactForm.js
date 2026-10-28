@@ -3,26 +3,65 @@
 import { useActionState } from "react";
 import { submitContact } from "@/actions/contact";
 
+const inputClass =
+  "mt-2 w-full rounded-xl border border-line bg-white px-4 py-3 text-ink placeholder:text-muted/60 transition focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand-soft";
+
+function Field({ label, name, optional, className = "", ...props }) {
+  const Tag = props.rows ? "textarea" : "input";
+  return (
+    <label className={`block ${className}`}>
+      <span className="text-sm font-semibold text-ink">
+        {label}
+        {optional && <span className="font-normal text-muted"> (optional)</span>}
+      </span>
+      <Tag name={name} required={!optional} className={inputClass} {...props} />
+    </label>
+  );
+}
+
 export default function ContactForm() {
   const [state, formAction, pending] = useActionState(submitContact, null);
+  // Refill fields after a failed send; React resets the form to these defaults
+  const v = state?.values ?? {};
 
   return (
-    <form action={formAction} className="flex flex-col gap-4 max-w-md">
-      <input name="name" placeholder="Name" required maxLength={100} className="border rounded p-2" />
-      <input name="email" type="email" placeholder="Email" required className="border rounded p-2" />
-      <input name="phone" type="tel" placeholder="Phone (optional)" maxLength={20} className="border rounded p-2" />
-      <textarea name="message" placeholder="Message" required rows={4} maxLength={2000} className="border rounded p-2" />
+    <form action={formAction} className="grid gap-5 sm:grid-cols-2">
+      <Field label="Your name" name="name" autoComplete="name" maxLength={100} defaultValue={v.name} />
+      <Field label="Firm name" name="firm" autoComplete="organization" maxLength={150} defaultValue={v.firm} />
+      <Field label="Email" name="email" type="email" autoComplete="email" defaultValue={v.email} />
+      <Field label="Phone" name="phone" type="tel" autoComplete="tel" maxLength={20} optional defaultValue={v.phone} />
+      <Field
+        label="Message"
+        name="message"
+        rows={5}
+        maxLength={2000}
+        placeholder="Product type, pack size, expected monthly volume…"
+        className="sm:col-span-2"
+        defaultValue={v.message}
+      />
 
       {/* Honeypot: hidden from people, bots fill it */}
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
-      <button disabled={pending} className="bg-blue-700 text-white rounded p-2 disabled:opacity-50">
-        {pending ? "Sending..." : "Send"}
-      </button>
+      <div aria-live="polite" className="sm:col-span-2 empty:hidden">
+        {state && (
+          <p
+            className={`rounded-2xl px-5 py-4 text-[15px] font-medium ${
+              state.ok ? "bg-brand-soft text-brand" : "bg-red-50 text-red-700"
+            }`}
+          >
+            {state.message}
+          </p>
+        )}
+      </div>
 
-      {state && (
-        <p className={state.ok ? "text-green-600" : "text-red-600"}>{state.message}</p>
-      )}
+      <button
+        type="submit"
+        disabled={pending}
+        className="inline-flex items-center justify-center rounded-full bg-brand px-8 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-brand-deep disabled:opacity-60 sm:col-span-2 sm:justify-self-start"
+      >
+        {pending ? "Sending…" : "Send enquiry"}
+      </button>
     </form>
   );
 }
