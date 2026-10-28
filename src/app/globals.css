@@ -72,7 +72,28 @@ body {
   animation: stamp-in 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) both;
 }
 
+/* Conveyor belt between process steps: vertical on mobile, horizontal on desktop */
+@keyframes belt-y {
+  to { background-position: 0 12px; }
+}
+@keyframes belt-x {
+  to { background-position: 12px 0; }
+}
+.belt {
+  background-image: repeating-linear-gradient(180deg, var(--color-brand) 0 6px, transparent 6px 12px);
+  background-size: 100% 12px;
+  animation: belt-y 0.9s linear infinite;
+}
+@media (min-width: 64rem) {
+  .belt {
+    background-image: repeating-linear-gradient(90deg, var(--color-brand) 0 6px, transparent 6px 12px);
+    background-size: 12px 100%;
+    animation-name: belt-x;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .belt,
   .animate-fill,
   .animate-chunk,
   .animate-print,

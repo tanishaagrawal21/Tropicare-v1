@@ -31,12 +31,13 @@ export default function Bottle({
   animate = false,
   onDark = false,
   className = "",
+  style,
 }) {
   const clip = `bottle-${id}`;
   const outline = onDark ? "#e3efe8" : "#0b5943";
 
   return (
-    <svg viewBox="0 0 200 480" className={className} aria-hidden="true">
+    <svg viewBox="0 0 200 480" className={className} style={style} aria-hidden="true">
       <defs>
         <clipPath id={clip}>
           <path d={BOTTLE} />
