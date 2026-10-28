@@ -5,8 +5,8 @@ import { Eyebrow } from "@/components/ui/SectionHeading";
 import { siteConfig } from "@/config/site";
 
 export default function Footer() {
-  const { phone, email, address } = siteConfig.contact;
-  const hasContact = phone || email || address;
+  const { phones = [], email, address } = siteConfig.contact;
+  const hasContact = phones.length > 0 || email || address;
 
   return (
     <footer className="bg-brand-deep text-white">
@@ -32,11 +32,11 @@ export default function Footer() {
         <div>
           <Eyebrow tone="light">Contact</Eyebrow>
           <ul className="mt-5 space-y-3 text-white/80">
-            {phone && (
-              <li>
+            {phones.map((phone) => (
+              <li key={phone}>
                 <a href={`tel:${phone.replace(/\s/g, "")}`} className="hover:text-white">{phone}</a>
               </li>
-            )}
+            ))}
             {email && (
               <li>
                 <a href={`mailto:${email}`} className="hover:text-white">{email}</a>

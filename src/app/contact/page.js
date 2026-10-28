@@ -1,8 +1,8 @@
 import ContactForm from "@/components/forms/ContactForm";
+import ContactCards from "@/components/sections/ContactCards";
 import Container from "@/components/ui/Container";
 import PageHeader from "@/components/ui/PageHeader";
 import { Eyebrow } from "@/components/ui/SectionHeading";
-import { siteConfig } from "@/config/site";
 
 export const metadata = {
   title: "Contact Us",
@@ -17,8 +17,6 @@ const INCLUDE = [
 ];
 
 export default function ContactPage() {
-  const { phone, email, address } = siteConfig.contact;
-
   return (
     <main>
       <PageHeader
@@ -27,8 +25,13 @@ export default function ContactPage() {
         intro="Send us a few details and we'll get back to you with next steps and a quote."
       />
 
+      {/* Cards overlap the bottom edge of the page header */}
+      <Container className="relative -mt-8">
+        <ContactCards />
+      </Container>
+
       <Container className="grid gap-12 py-16 sm:py-20 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
-        <aside className="space-y-12">
+        <aside>
           <div>
             <Eyebrow>Helpful to include</Eyebrow>
             <ul className="mt-5 space-y-4">
@@ -44,17 +47,6 @@ export default function ContactPage() {
               ))}
             </ul>
           </div>
-
-          {(phone || email || address) && (
-            <div>
-              <Eyebrow>Or reach us directly</Eyebrow>
-              <ul className="mt-5 space-y-3 text-ink">
-                {phone && <li><a href={`tel:${phone.replace(/\s/g, "")}`} className="font-semibold text-brand hover:underline">{phone}</a></li>}
-                {email && <li><a href={`mailto:${email}`} className="font-semibold text-brand hover:underline">{email}</a></li>}
-                {address && <li className="leading-relaxed text-muted">{address}</li>}
-              </ul>
-            </div>
-          )}
         </aside>
 
         <div className="rounded-3xl border border-line bg-white p-6 shadow-xl shadow-brand-deep/5 sm:p-10">

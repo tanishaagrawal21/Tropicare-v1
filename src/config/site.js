@@ -10,10 +10,11 @@ export const siteConfig = {
     { label: "About Us", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
-  // Fill these in; empty values are hidden in the footer
+  // PLACEHOLDERS: replace with real details before launch; empty values are hidden
   contact: {
-    phone: "",
-    email: "",
-    address: "",
+    address: "Plot no., Industrial area, City, State – PIN",
+    phones: ["+91 XXXXX XXXXX"],
+    email: "info@yourdomain.com",
+    hours: ["Mon – Sat: 9:00 AM – 6:00 PM", "Sunday: Closed"],
   },
 };
