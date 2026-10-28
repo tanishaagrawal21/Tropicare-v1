@@ -3,8 +3,7 @@
 import { useState } from "react";
 import Bottle from "@/components/illustrations/Bottle";
 import { Eyebrow } from "@/components/ui/SectionHeading";
-
-const formatSize = (ml) => (ml >= 1000 ? `${ml / 1000} L` : `${ml} ml`);
+import { formatSize } from "@/lib/format";
 
 // Bottle heights scale with the cube root of volume, like real bottles do
 const sizeHeight = (ml, maxMl) => Math.round(170 * Math.cbrt(ml / maxMl));

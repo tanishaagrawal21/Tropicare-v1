@@ -10,9 +10,9 @@ export default function QualityPolicy() {
         <div>
           <SectionHeading
             tone="light"
-            eyebrow="Excellence in every drop"
-            title="Our quality policy"
-            intro="Every batch is lab tested before it is released. Twelve checks, every time. If a batch misses one, it does not leave the plant."
+            eyebrow="Quality"
+            title="12 lab checks before any batch leaves"
+            intro="Samples from every batch go to the lab. If a batch misses even one check, it does not leave the plant."
           />
         </div>
 

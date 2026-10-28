@@ -25,9 +25,9 @@ export default function Capabilities() {
     <section className="py-20 sm:py-28">
       <Container>
         <SectionHeading
-          eyebrow="Production excellence"
-          title="Our advanced capabilities"
-          intro="Two dedicated lines, each set up for a different kind of drink."
+          eyebrow="Our lines"
+          title="Two lines, built for two kinds of drink"
+          intro="Hot-fill for juices and fruit-chunk drinks. Carbonation for soft drinks."
         />
 
         <div className="mt-14 grid gap-6 md:grid-cols-2">

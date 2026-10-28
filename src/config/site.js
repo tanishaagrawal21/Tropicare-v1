@@ -5,7 +5,7 @@ export const siteConfig = {
     "Tropicare Beverages is a beverage co-packer in India for fruit-chunk drinks, juices and carbonated soft drinks.",
   nav: [
     { label: "Home", href: "/" },
-    { label: "Service", href: "/services" },
+    { label: "Services", href: "/services" },
     { label: "Products", href: "/products" },
     { label: "About Us", href: "/about" },
     { label: "Contact", href: "/contact" },

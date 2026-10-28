@@ -21,8 +21,11 @@ export default function NavMenu() {
               key={item.href}
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`rounded-full px-5 py-2 text-[15px] font-semibold transition-colors ${
-                active ? "bg-brand-soft text-brand" : "text-muted hover:bg-mist hover:text-brand"
+              // Active page gets a small juice-coloured "bubble" under the label
+              className={`relative px-4 py-2 text-[15px] font-semibold transition-colors ${
+                active
+                  ? "text-brand after:absolute after:bottom-0 after:left-1/2 after:h-1.5 after:w-1.5 after:-translate-x-1/2 after:rounded-full after:bg-juice"
+                  : "text-muted hover:text-brand"
               }`}
             >
               {item.label}

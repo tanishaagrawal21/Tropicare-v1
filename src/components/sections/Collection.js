@@ -9,7 +9,7 @@ export default function Collection() {
     <section className="bg-mist py-20 sm:py-28">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading eyebrow="Our collection" title="Premium beverage range" />
+          <SectionHeading eyebrow="Our drinks" title="Drinks we bottle" />
           <Link href="/products" className="inline-flex items-center gap-2 font-semibold text-brand transition-all hover:gap-3">
             See all products <span aria-hidden="true">→</span>
           </Link>
