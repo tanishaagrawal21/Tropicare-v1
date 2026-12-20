@@ -4,10 +4,21 @@ import Container from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 
 const BATCH = [
-  { label: "Hot-fill", value: "Done", delay: "2.6s" },
-  { label: "Lab checks", value: "12/12", delay: "3.1s" },
-  { label: "Status", value: "Released", delay: "3.6s" },
+  { label: "Hygiene", value: "tick", delay: "2.6s" },
+  { label: "On time", value: "tick", delay: "3.1s" },
+  { label: "Lab checks", value: "12/12", delay: "3.6s" },
 ];
+
+// Small checked checkbox used instead of text for passed checks
+function Tick() {
+  return (
+    <svg viewBox="0 0 16 16" className="h-4 w-4 self-center" role="img" aria-label="Passed">
+      <rect x="1" y="1" width="14" height="14" rx="3" fill="#e3efe8" stroke="#0b5943" strokeWidth="1.2" />
+      {/* Dashed stroke gives the tick the same dot-matrix look as the labels */}
+      <path d="M3.8 8.3 6.8 11.4 12.4 4.6" fill="none" stroke="#0b5943" strokeWidth="1.7" strokeLinecap="butt" strokeLinejoin="round" strokeDasharray="1.7 1.1" />
+    </svg>
+  );
+}
 
 export default function Hero() {
   return (
@@ -30,7 +41,7 @@ export default function Hero() {
         <div className="mx-auto mb-28 w-full max-w-sm lg:mb-0 lg:flex lg:max-w-none lg:justify-center">
          <div className="relative w-full lg:w-auto">
           {/* On desktop the arch height follows the screen height, so the whole bottle fits and the next section peeks in */}
-          <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-brand-deep lg:h-[clamp(24rem,calc(100svh-16.5rem),42rem)] lg:w-auto">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-brand-deep lg:h-[clamp(24rem,calc(100svh-12rem),46rem)] lg:w-auto">
             <div className="absolute -right-10 top-16 h-40 w-40 rounded-full border border-white/10" />
             <div className="absolute -left-6 top-1/2 h-24 w-24 rounded-full border border-white/10" />
             <Bottle
@@ -46,14 +57,14 @@ export default function Hero() {
           </div>
 
           {/* Hangs below the arch on small screens, overlaps its corner on desktop */}
-          <div className="absolute bottom-0 left-4 w-52 translate-y-3/4 rounded-xl border border-line bg-white p-4 shadow-xl shadow-brand-deep/10 lg:-bottom-8 lg:-left-24 lg:translate-y-0">
+          <div className="absolute bottom-0 left-4 w-52 translate-y-3/4 rounded-xl border border-line bg-white p-4 shadow-xl shadow-brand-deep/10 lg:-bottom-8 lg:-left-[6.25rem] lg:translate-y-0">
             <p className="font-code text-sm font-black uppercase tracking-widest text-brand">Batch record</p>
             <dl className="mt-2.5 space-y-1.5 font-code text-xs font-bold uppercase tracking-wider text-ink">
               {BATCH.map((row) => (
                 <div key={row.label} className="animate-print flex items-baseline gap-2" style={{ animationDelay: row.delay }}>
                   <dt>{row.label}</dt>
                   <span className="flex-1 border-b-2 border-dotted border-line" />
-                  <dd className="text-brand">{row.value}</dd>
+                  <dd className="text-brand">{row.value === "tick" ? <Tick /> : row.value}</dd>
                 </div>
               ))}
             </dl>
