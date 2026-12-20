@@ -42,8 +42,8 @@ export default function Hero() {
         <div className="mx-auto mb-28 w-full max-w-sm lg:mb-0 lg:flex lg:max-w-none lg:justify-center">
          <div className="relative w-full lg:w-auto">
           {/* On desktop the arch height follows the screen height, so the whole bottle fits and the next section peeks in */}
-          <div className="relative aspect-[4/5] rounded-t-full bg-brand-deep lg:h-[clamp(24rem,calc(100svh-12rem),46rem)] lg:w-auto">
-            {/* Decorative circles stay clipped to the arch; the bottle is outside this layer so it can pop out of the top */}
+          <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-brand-deep lg:h-[clamp(24rem,calc(100svh-12rem),46rem)] lg:w-auto">
+            {/* Decorative circles, clipped to the arch */}
             <div className="absolute inset-0 overflow-hidden rounded-t-full">
               <div className="absolute -right-10 top-16 h-40 w-40 rounded-full border border-white/10" />
               <div className="absolute -left-6 top-1/2 h-24 w-24 rounded-full border border-white/10" />
@@ -56,14 +56,14 @@ export default function Hero() {
               bubbles
               animate
               onDark
-              className="absolute -bottom-[2%] left-1/2 h-[113%] -translate-x-1/2"
+              className="absolute bottom-0 left-1/2 h-[96%] -translate-x-1/2"
             />
           </div>
 
           {/* Hangs below the arch on small screens, overlaps its corner on desktop */}
-          <div className="absolute bottom-0 left-4 w-60 translate-y-3/4 rounded-xl border border-line bg-white p-4 shadow-xl shadow-brand-deep/10 lg:-bottom-8 lg:-left-[6.25rem] lg:translate-y-0">
+          <div className="absolute bottom-0 left-4 w-60 translate-y-3/4 rounded-xl border border-line bg-white p-4 shadow-xl shadow-brand-deep/10 lg:-bottom-8 lg:-left-[7.25rem] lg:translate-y-0">
             <p className="font-code text-[0.95rem] font-black uppercase tracking-widest text-brand">Batch record</p>
-            <dl className="mt-2 font-code text-[0.8rem] font-bold uppercase tracking-wider text-ink">
+            <dl className="mt-2 font-code text-[0.8rem] font-black uppercase tracking-wider text-ink">
               {BATCH.map((row) => (
                 <div key={row.label} className="animate-print flex h-7 items-center gap-2" style={{ animationDelay: row.delay }}>
                   <dt>{row.label}</dt>
