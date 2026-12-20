@@ -19,10 +19,6 @@ export default function Hero() {
           <h1 className="mt-5 text-balance font-display text-[2.6rem] leading-[1.04] text-ink sm:text-6xl xl:text-7xl">
             One of the earliest <span className="text-brand">chunk‑based</span> co‑packers in India.
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            We fill fruit-chunk drinks, juices and carbonated soft drinks for beverage brands. Every batch passes 12 lab
-            checks before it leaves our plant.
-          </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <ButtonLink href="/contact">Get a quote</ButtonLink>
             <ButtonLink href="/services" variant="outline">
