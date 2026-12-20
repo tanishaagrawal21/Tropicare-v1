@@ -46,7 +46,7 @@ export default function Hero() {
           </div>
 
           {/* Hangs below the arch on small screens, overlaps its corner on desktop */}
-          <div className="absolute bottom-0 left-4 w-52 translate-y-3/4 rounded-xl border border-line bg-white p-4 shadow-xl shadow-brand-deep/10 lg:-bottom-8 lg:-left-10 lg:translate-y-0">
+          <div className="absolute bottom-0 left-4 w-52 translate-y-3/4 rounded-xl border border-line bg-white p-4 shadow-xl shadow-brand-deep/10 lg:-bottom-8 lg:-left-24 lg:translate-y-0">
             <p className="font-code text-sm font-black uppercase tracking-widest text-brand">Batch record</p>
             <dl className="mt-2.5 space-y-1.5 font-code text-xs font-bold uppercase tracking-wider text-ink">
               {BATCH.map((row) => (
