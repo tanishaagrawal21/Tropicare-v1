@@ -22,12 +22,13 @@ const ICONS = {
 
 export default function Capabilities() {
   return (
-    <section className="py-20 sm:py-28">
+    <section className="py-12 sm:py-14">
       <Container>
         <SectionHeading
           eyebrow="Our lines"
-          title="Two lines, built for two kinds of drink"
-          intro="Hot-fill for juices and fruit-chunk drinks. Carbonation for soft drinks."
+          eyebrowClassName="text-base [-webkit-text-stroke:0.7px]"
+          title="Choose the line that fits your drink"
+          intro="Two dedicated lines, for different product needs."
         />
 
         <div className="mt-14 grid gap-6 md:grid-cols-2">

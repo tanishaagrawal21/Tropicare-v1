@@ -1,13 +1,13 @@
-// Production lines; reused on the home and services pages.
+  // Production lines; reused on the home and services pages.
 // PLACEHOLDERS: sizes, spec values marked XX and process steps need confirming with the plant.
 export const productionLines = [
   {
     id: "hot-fill",
-    name: "Hot-fill juice line",
+    name: "Hot-fill chunk based juice line",
     short: "Hot-fill juice",
     summary:
-      "Built for juices and drinks with real fruit chunks. Filling the drink hot keeps it shelf-stable after sealing.",
-    goodFor: ["Fruit-chunk drinks", "Juices", "Nectars"],
+      "Built for juices and drinks with chunks. Filling the drink hot keeps it shelf-stable after sealing.",
+    goodFor: ["Real Fruit Pulp/Chunks", "Nata De Coco", "Electrolyte and Vitamin Water", "Protein Water", "RTD Iced and Herbal Tea"],
     icon: "heat",
     look: { liquid: "#f2a33a", chunk: "#d9822b", chunks: true },
     sizes: [200, 300, 1000],
@@ -35,8 +35,8 @@ export const productionLines = [
     name: "Carbonated soft drink line",
     short: "Carbonated drinks",
     summary:
-      "For sodas and sparkling drinks. Carbonation and filling happen under controlled pressure, so the fizz stays in the bottle.",
-    goodFor: ["Sodas", "Sparkling drinks", "Flavoured fizz"],
+      "Built for carbonated drinks. Filled under low temperature and controlled pressure, so the fizz stays in the bottle.",
+    goodFor: ["Flavoured Sodas", "Energy drinks", "Tonic Water", "Sparkling Water"],
     icon: "fizz",
     look: { liquid: "#b6d65a", chunk: "#98bb3f", bubbles: true },
     sizes: [250, 500, 750, 1250],
