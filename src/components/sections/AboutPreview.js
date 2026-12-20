@@ -15,11 +15,10 @@ export default function AboutPreview() {
         {/* pt lines the paragraph's first line up with the heading's first line */}
         <div className="space-y-6 text-lg leading-relaxed text-muted lg:pt-1.5">
           <p>
-            Tropicare Beverages is a contract manufacturing partner for other brands. Clients provide the recipe and the
-            label; we manufacture the product on our own hot-fill and carbonated lines, covering fruit-chunk juices and
-            soft drinks.
+            Tropicare Beverages is a contract manufacturing company. Clients provide the recipe; we fill it for them on our
+            brand-new, high-speed lines.
           </p>
-          <p>Every batch is lab tested before release, so what reaches your customers matches what you approved.</p>
+          <p>With advanced equipments, we can offer a versatile product range and customize formulations to suit your requirements.</p>
           <Link href="/about" className="inline-flex items-center gap-2 font-semibold text-brand hover:gap-3 transition-all">
             More about us <span aria-hidden="true">→</span>
           </Link>
