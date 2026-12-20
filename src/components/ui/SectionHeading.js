@@ -1,8 +1,8 @@
 // Dot-matrix eyebrow (like a printed batch code) over a display-serif title
-export function Eyebrow({ tone = "brand", children }) {
+export function Eyebrow({ tone = "brand", className = "", children }) {
   const color = tone === "light" ? "text-brand-soft" : "text-brand";
   return (
-    <p className={`font-code text-sm font-black uppercase tracking-[0.2em] ${color}`}>{children}</p>
+    <p className={`font-code text-sm font-black uppercase tracking-[0.2em] ${color} ${className}`}>{children}</p>
   );
 }
 

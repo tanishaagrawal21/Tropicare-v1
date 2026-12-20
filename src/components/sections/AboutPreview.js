@@ -4,9 +4,10 @@ import { Eyebrow } from "@/components/ui/SectionHeading";
 
 export default function AboutPreview() {
   return (
-    <section className="bg-mist py-20 sm:py-28">
+    <section className="bg-mist py-12 sm:py-14">
       <Container>
-        <Eyebrow>About us</Eyebrow>
+        {/* The text stroke thickens the dots; the font is already at its heaviest weight */}
+        <Eyebrow className="text-base [-webkit-text-stroke:0.7px]">About us</Eyebrow>
       </Container>
       <Container className="mt-3 grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-20">
         <h2 className="font-display text-4xl leading-[1.05] text-ink sm:text-5xl">
