@@ -44,8 +44,8 @@ body {
   100% { opacity: 0; transform: translateY(-260px); }
 }
 @keyframes print-line {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
+  from { clip-path: inset(-12px 100% -12px 0); }
+  to { clip-path: inset(-12px -12px -12px 0); }
 }
 @keyframes stamp-in {
   from { opacity: 0; scale: 1.4; }
