@@ -12,14 +12,14 @@ const BATCH = [
 export default function Hero() {
   return (
     <section className="overflow-hidden">
-      <Container className="grid items-center gap-16 py-10 sm:py-14 lg:grid-cols-[1.3fr_0.7fr] lg:py-14">
+      <Container className="grid items-center gap-16 py-10 sm:py-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10 lg:py-14">
         <div>
           <Eyebrow>Beverage co-packing</Eyebrow>
           {/* U+2011 non-breaking hyphens keep "chunk‑based" and "co‑packers" on one line */}
-          <h1 className="mt-5 text-balance font-display text-[2.6rem] leading-[1.04] text-ink sm:text-6xl lg:text-5xl xl:text-[4rem]">
+          <h1 className="mt-5 text-balance font-display text-[2.6rem] leading-[1.04] text-ink sm:text-6xl lg:text-5xl xl:text-[3.75rem]">
             One of the earliest <span className="text-brand">chunk‑based</span> co‑packers in India.
           </h1>
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="mt-12 flex flex-wrap gap-3">
             <ButtonLink href="/contact">Get a quote</ButtonLink>
             <ButtonLink href="/services" variant="outline">
               See our production lines
@@ -27,8 +27,10 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative mx-auto mb-28 w-full max-w-sm lg:mb-0 lg:max-w-none">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-brand-deep">
+        <div className="mx-auto mb-28 w-full max-w-sm lg:mb-0 lg:flex lg:max-w-none lg:justify-center">
+         <div className="relative w-full lg:w-auto">
+          {/* On desktop the arch height follows the screen height, so the whole bottle fits and the next section peeks in */}
+          <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-brand-deep lg:h-[clamp(24rem,calc(100svh-16.5rem),42rem)] lg:w-auto">
             <div className="absolute -right-10 top-16 h-40 w-40 rounded-full border border-white/10" />
             <div className="absolute -left-6 top-1/2 h-24 w-24 rounded-full border border-white/10" />
             <Bottle
@@ -44,9 +46,9 @@ export default function Hero() {
           </div>
 
           {/* Hangs below the arch on small screens, overlaps its corner on desktop */}
-          <div className="absolute bottom-0 left-4 w-60 translate-y-3/4 rounded-2xl border border-line bg-white p-5 shadow-xl shadow-brand-deep/10 lg:-bottom-8 lg:-left-10 lg:translate-y-0">
-            <p className="font-code text-base font-black uppercase tracking-widest text-brand">Batch record</p>
-            <dl className="mt-3 space-y-2 font-code text-sm font-bold uppercase tracking-wider text-ink">
+          <div className="absolute bottom-0 left-4 w-52 translate-y-3/4 rounded-xl border border-line bg-white p-4 shadow-xl shadow-brand-deep/10 lg:-bottom-8 lg:-left-10 lg:translate-y-0">
+            <p className="font-code text-sm font-black uppercase tracking-widest text-brand">Batch record</p>
+            <dl className="mt-2.5 space-y-1.5 font-code text-xs font-bold uppercase tracking-wider text-ink">
               {BATCH.map((row) => (
                 <div key={row.label} className="animate-print flex items-baseline gap-2" style={{ animationDelay: row.delay }}>
                   <dt>{row.label}</dt>
@@ -55,15 +57,16 @@ export default function Hero() {
                 </div>
               ))}
             </dl>
-            <div className="absolute -right-5 -top-5 rotate-[-10deg]">
+            <div className="absolute -right-4 -top-4 rotate-[-10deg]">
               <span
-                className="animate-stamp flex h-16 w-16 items-center justify-center rounded-full border-2 border-juice bg-white font-code text-xs font-black uppercase text-juice"
+                className="animate-stamp flex h-14 w-14 items-center justify-center rounded-full border-2 border-juice bg-white font-code text-[10px] font-black uppercase text-juice"
                 style={{ animationDelay: "4.1s" }}
               >
                 Passed
               </span>
             </div>
           </div>
+         </div>
         </div>
       </Container>
     </section>

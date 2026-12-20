@@ -11,6 +11,11 @@ const CHUNKS = [
   { x: 66, y: 352, s: 13, r: 40 },
   { x: 134, y: 336, s: 12, r: -18 },
   { x: 92, y: 320, s: 14, r: 22 },
+  // above the label
+  { x: 70, y: 220, s: 13, r: -15 },
+  { x: 124, y: 210, s: 14, r: 20 },
+  { x: 96, y: 190, s: 12, r: 38 },
+  { x: 116, y: 164, s: 10, r: -28 },
 ];
 
 const BUBBLES = [
@@ -48,8 +53,8 @@ export default function Bottle({
 
       <g clipPath={`url(#${clip})`}>
         <g className={animate ? "animate-fill" : undefined}>
-          <rect x="40" y="170" width="120" height="300" fill={liquid} />
-          <path d="M40 174 Q70 164 100 174 T160 174 V182 H40 Z" fill="#ffffff" opacity="0.25" />
+          <rect x="40" y="142" width="120" height="328" fill={liquid} />
+          <path d="M40 146 Q70 136 100 146 T160 146 V154 H40 Z" fill="#ffffff" opacity="0.25" />
         </g>
 
         {chunks &&
