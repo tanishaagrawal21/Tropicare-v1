@@ -12,11 +12,11 @@ const BATCH = [
 export default function Hero() {
   return (
     <section className="overflow-hidden">
-      <Container className="grid items-center gap-16 py-14 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:py-24">
+      <Container className="grid items-center gap-16 py-10 sm:py-14 lg:grid-cols-[1.3fr_0.7fr] lg:py-14">
         <div>
-          <Eyebrow>Beverage co-packing · India</Eyebrow>
+          <Eyebrow>Beverage co-packing</Eyebrow>
           {/* U+2011 non-breaking hyphens keep "chunk‑based" and "co‑packers" on one line */}
-          <h1 className="mt-5 text-balance font-display text-[2.6rem] leading-[1.04] text-ink sm:text-6xl xl:text-7xl">
+          <h1 className="mt-5 text-balance font-display text-[2.6rem] leading-[1.04] text-ink sm:text-6xl lg:text-5xl xl:text-[4rem]">
             One of the earliest <span className="text-brand">chunk‑based</span> co‑packers in India.
           </h1>
           <div className="mt-9 flex flex-wrap gap-3">
