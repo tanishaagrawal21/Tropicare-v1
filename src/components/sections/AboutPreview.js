@@ -17,7 +17,7 @@ export default function AboutPreview() {
         <div className="space-y-6 text-lg leading-relaxed text-muted lg:pt-1.5">
           <p>
             Tropicare Beverages is a contract manufacturing company. Clients provide the recipe; we fill it for them on our
-            brand-new, high-speed lines.
+            <strong className="font-semibold text-ink"> brand-new, high-speed lines</strong>.
           </p>
           <p>With advanced equipments, we can offer a versatile product range and customize formulations to suit your requirements.</p>
           <Link href="/about" className="inline-flex items-center gap-2 font-semibold text-brand hover:gap-3 transition-all">

@@ -6,8 +6,8 @@ export const productionLines = [
     name: "Hot-fill chunk based juice line",
     short: "Hot-fill juice",
     summary:
-      "Built for juices and drinks with chunks. Filling the drink hot keeps it shelf-stable after sealing.",
-    goodFor: ["Real Fruit Pulp/Chunks", "Nata De Coco", "Electrolyte and Vitamin Water", "Protein Water", "RTD Iced and Herbal Tea"],
+      "Built for juices and drinks with or without chunks. Filling the drink hot keeps it shelf-stable after sealing.",
+    goodFor: ["Real Fruit Pulp/Chunks", "Nata De Coco","Protein Water",  "Electrolyte and Vitamin Water", "RTD Iced and Herbal Tea"],
     icon: "heat",
     look: { liquid: "#f2a33a", chunk: "#d9822b", chunks: true },
     sizes: [200, 300, 1000],

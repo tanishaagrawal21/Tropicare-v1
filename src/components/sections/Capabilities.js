@@ -31,7 +31,7 @@ export default function Capabilities() {
           intro="Two dedicated lines, for different product needs."
         />
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
           {productionLines.map((line) => (
             <article
               key={line.id}

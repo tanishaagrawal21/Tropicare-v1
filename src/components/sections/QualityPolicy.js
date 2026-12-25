@@ -5,7 +5,7 @@ const CHECKS = Array.from({ length: 12 }, (_, i) => i + 1);
 
 export default function QualityPolicy() {
   return (
-    <section className="bg-brand-deep py-20 text-white sm:py-28">
+    <section className="bg-brand-deep py-12 text-white sm:py-14">
       <Container className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <div>
           <SectionHeading
