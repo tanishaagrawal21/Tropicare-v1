@@ -19,6 +19,7 @@ const CHUNKS = [
   { x: 97, y: 128, s: 9, r: 24 },
 ];
 
+// bubbles={true}: a few bubbles (home page hero)
 const BUBBLES = [
   { x: 60, r: 3, d: 2.2 },
   { x: 76, r: 2, d: 3.4 },
@@ -27,6 +28,14 @@ const BUBBLES = [
   { x: 138, r: 3, d: 2.5 },
   { x: 88, r: 2, d: 4.8 },
 ];
+
+// bubbles="fizzy": many small bubbles of mixed sizes, spread across the width, starting at staggered times
+const FIZZY_SIZES = [1.6, 2.4, 3.2, 2, 3.8, 2.8];
+const FIZZY_BUBBLES = Array.from({ length: 26 }, (_, i) => ({
+  x: 52 + ((i * 37) % 96),
+  r: FIZZY_SIZES[i % FIZZY_SIZES.length],
+  d: Number(((i * 0.47) % 4.5).toFixed(2)),
+}));
 
 export default function Bottle({
   id,
@@ -79,11 +88,18 @@ export default function Bottle({
           ))}
 
         {bubbles &&
-          BUBBLES.map((b, i) =>
+          (bubbles === "fizzy" ? FIZZY_BUBBLES : BUBBLES).map((b, i) =>
             animate ? (
               <circle key={i} cx={b.x} cy="448" r={b.r} fill="#ffffff" className="animate-bubble" style={{ animationDelay: `${b.d}s` }} />
             ) : (
-              <circle key={i} cx={b.x} cy={250 + ((i * 47) % 190)} r={b.r} fill="#ffffff" opacity="0.6" />
+              <circle
+                key={i}
+                cx={b.x}
+                cy={bubbles === "fizzy" ? 130 + ((i * 53) % 310) : 250 + ((i * 47) % 190)}
+                r={b.r}
+                fill="#ffffff"
+                opacity="0.6"
+              />
             )
           )}
 

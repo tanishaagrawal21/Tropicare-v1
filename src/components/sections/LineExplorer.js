@@ -66,7 +66,7 @@ export default function LineExplorer({ lines }) {
               liquid={line.look.liquid}
               chunkColor={line.look.chunk}
               chunks={line.look.chunks}
-              bubbles={line.look.bubbles}
+              bubbles={line.look.bubbles ? "fizzy" : false}
               animate
               onDark
               className="absolute bottom-0 left-1/2 h-[85%] -translate-x-1/2"
@@ -104,6 +104,7 @@ export default function LineExplorer({ lines }) {
                     liquid={line.look.liquid}
                     chunkColor={line.look.chunk}
                     chunks={line.look.chunks}
+                    bubbles={line.look.bubbles ? "fizzy" : false}
                     style={{ height: sizeHeight(ml, maxMl) }}
                   />
                   <span className="font-code text-sm font-black uppercase text-brand">{formatSize(ml)}</span>

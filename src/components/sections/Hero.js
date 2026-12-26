@@ -50,7 +50,6 @@ export default function Hero() {
               liquid="#f2a33a"
               chunkColor="#d9822b"
               chunks
-              bubbles
               animate
               onDark
               className="absolute bottom-0 left-1/2 h-[96%] -translate-x-1/2"

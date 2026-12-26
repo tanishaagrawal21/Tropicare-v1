@@ -7,7 +7,7 @@ import PageHeader from "@/components/ui/PageHeader";
 export const metadata = {
   title: "About Us",
   description:
-    "Tropicare Beverages is one of India's earliest chunk-based beverage co-packers. Our story, our 12-check quality process, and our vision and mission.",
+    "Tropicare Beverages is one of India's earliest chunk-based beverage co-packers. Why brands choose us, our 12-check quality process, and our vision and mission.",
 };
 
 export default function AboutPage() {

@@ -16,7 +16,8 @@ export default function ServicesPage() {
       <PageHeader
         eyebrow="Co-packing services"
         title="We make the drink. You build the brand."
-        intro="Two dedicated lines, one for hot-filled juices and fruit-chunk drinks, one for carbonated soft drinks. Pick a line to see its machine specifications."
+        intro="Two dedicated lines, one for hot-filled juices and chunk-based
+         drinks, one for carbonated soft drinks. Pick a line to see its machine specifications."
       />
 
       <section className="py-12 sm:py-14">
