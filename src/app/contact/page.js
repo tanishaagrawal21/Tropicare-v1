@@ -30,7 +30,7 @@ export default function ContactPage() {
         <ContactCards />
       </Container>
 
-      <Container className="grid gap-12 py-16 sm:py-20 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+      <Container className="grid gap-12 py-12 sm:py-14 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
         <aside>
           <div>
             <Eyebrow>Helpful to include</Eyebrow>

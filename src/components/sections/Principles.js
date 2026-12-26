@@ -4,7 +4,7 @@ import { principles } from "@/data/about";
 
 export default function Principles() {
   return (
-    <section className="bg-brand-deep py-20 text-white sm:py-28">
+    <section className="bg-brand-deep py-12 text-white sm:py-14">
       <Container>
         <Eyebrow tone="light">What drives us</Eyebrow>
         <dl className="mt-10 grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-white/10">

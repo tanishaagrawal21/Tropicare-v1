@@ -4,7 +4,7 @@ import { compliance, workSteps } from "@/data/services";
 
 export default function WorkingWithUs() {
   return (
-    <section className="bg-mist py-20 sm:py-28">
+    <section className="bg-mist py-12 sm:py-14">
       <Container>
         <SectionHeading
           eyebrow="Working with us"

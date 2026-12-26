@@ -7,7 +7,7 @@ export default function AboutStory() {
   const [main, ...rest] = photos;
 
   return (
-    <section className="py-20 sm:py-28">
+    <section className="py-12 sm:py-14">
       <Container className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <div>
           <Eyebrow>Our story</Eyebrow>

@@ -5,7 +5,7 @@ import { qualityChecks } from "@/data/about";
 
 export default function QualityReport() {
   return (
-    <section className="bg-mist py-20 sm:py-28">
+    <section className="bg-mist py-12 sm:py-14">
       <Container className="grid items-start gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div className="lg:sticky lg:top-28">
           <Eyebrow>Quality, step by step</Eyebrow>

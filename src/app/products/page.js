@@ -19,7 +19,7 @@ export default function ProductsPage() {
         intro="Fruit-chunk drinks, juices and carbonated soft drinks. Every drink here can also be made under your own brand."
       />
 
-      <section className="py-16 sm:py-20">
+      <section className="py-12 sm:py-14">
         <Container>
           <ProductGrid products={products} categories={productRange} />
         </Container>

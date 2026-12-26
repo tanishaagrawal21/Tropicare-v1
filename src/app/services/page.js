@@ -20,7 +20,7 @@ export default function ServicesPage() {
         intro="Two dedicated lines, one for hot-filled juices and fruit-chunk drinks, one for carbonated soft drinks. Pick a line to see pack sizes, machine specs and how it's made."
       />
 
-      <section className="py-16 sm:py-20">
+      <section className="py-12 sm:py-14">
         <Container>
           <LineExplorer lines={productionLines} />
         </Container>

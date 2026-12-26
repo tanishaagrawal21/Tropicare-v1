@@ -5,7 +5,7 @@ import { Eyebrow } from "./SectionHeading";
 export default function PageHeader({ eyebrow, title, intro }) {
   return (
     <section className="border-b border-line bg-mist">
-      <Container className="py-14 sm:py-20">
+      <Container className="py-10 sm:py-12">
         <Eyebrow>{eyebrow}</Eyebrow>
         <h1 className="mt-4 max-w-3xl text-balance font-display text-5xl leading-[1.04] text-ink sm:text-6xl">{title}</h1>
         {intro && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>}
