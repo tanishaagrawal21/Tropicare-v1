@@ -3,15 +3,12 @@
 import { useState } from "react";
 import Bottle from "@/components/illustrations/Bottle";
 import { Eyebrow } from "@/components/ui/SectionHeading";
-import { formatSize } from "@/lib/format";
-
-// Bottle heights scale with the cube root of volume, like real bottles do
-const sizeHeight = (ml, maxMl) => Math.round(170 * Math.cbrt(ml / maxMl));
+import { partnersByLine } from "@/data/partners";
+import AssociatedPartners from "./AssociatedPartners";
 
 export default function LineExplorer({ lines }) {
   const [activeId, setActiveId] = useState(lines[0].id);
   const line = lines.find((l) => l.id === activeId);
-  const maxMl = Math.max(...line.sizes);
 
   // Arrow keys move between tabs, as screen-reader users expect
   const onKeyDown = (e) => {
@@ -71,86 +68,27 @@ export default function LineExplorer({ lines }) {
           </div>
 
           <div className="rounded-3xl border border-line bg-white p-7 sm:p-10">
-            <Eyebrow>{line.short} line</Eyebrow>
-            <h2 className="mt-3 font-display text-4xl leading-tight text-ink">{line.name}</h2>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">{line.summary}</p>
+            <Eyebrow className="text-lg!">{line.short} line</Eyebrow>
 
-            <p className="mt-8 text-sm font-semibold text-ink">Good for</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {line.goodFor.map((item) => (
-                <li key={item} className="rounded-full bg-mist px-4 py-1.5 text-sm font-medium text-ink">
-                  {item}
-                </li>
+            {/* Spec plate styled like a machine nameplate */}
+            <section aria-labelledby="spec-title" className="relative mt-5 rounded-2xl bg-brand-deep p-6 text-white sm:p-8">
+              {["left-3 top-3", "right-3 top-3", "bottom-3 left-3", "bottom-3 right-3"].map((pos) => (
+                <span key={pos} aria-hidden="true" className={`absolute ${pos} h-2 w-2 rounded-full bg-white/20 ring-1 ring-white/10`} />
               ))}
-            </ul>
-
-            <p className="mt-10 text-sm font-semibold text-ink">Pack sizes, drawn to scale</p>
-            <ul className="mt-4 flex items-end gap-5 overflow-x-auto pb-1 sm:gap-8">
-              {line.sizes.map((ml) => (
-                <li key={ml} className="flex shrink-0 flex-col items-center gap-3">
-                  <Bottle
-                    id={`size-${line.id}-${ml}`}
-                    liquid={line.look.liquid}
-                    chunkColor={line.look.chunk}
-                    chunks={line.look.chunks}
-                    style={{ height: sizeHeight(ml, maxMl) }}
-                  />
-                  <span className="font-code text-sm font-black uppercase text-brand">{formatSize(ml)}</span>
-                </li>
-              ))}
-            </ul>
+              <h3 id="spec-title" className="font-display text-2xl">Machine specifications</h3>
+              <dl className="mt-6 grid gap-x-10 sm:grid-cols-2">
+                {line.specs.map((spec) => (
+                  <div key={spec.label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-white/10 py-3.5">
+                    <dt className="text-sm text-white/65">{spec.label}</dt>
+                    <dd className="ml-auto whitespace-nowrap text-right font-code text-lg font-black uppercase text-brand-soft">{spec.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
           </div>
         </div>
 
-        {/* Spec plate styled like a machine nameplate */}
-        <section aria-labelledby="spec-title" className="relative rounded-3xl bg-brand-deep p-7 text-white sm:p-10">
-          {["left-4 top-4", "right-4 top-4", "bottom-4 left-4", "bottom-4 right-4"].map((pos) => (
-            <span key={pos} aria-hidden="true" className={`absolute ${pos} h-2.5 w-2.5 rounded-full bg-white/20 ring-1 ring-white/10`} />
-          ))}
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h3 id="spec-title" className="font-display text-3xl">Machine specifications</h3>
-            <p className="font-code text-sm font-black uppercase tracking-[0.2em] text-juice">Tropicare · {line.short}</p>
-          </div>
-          <dl className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-            {line.specs.map((spec) => (
-              <div key={spec.label} className="flex items-baseline justify-between gap-4 border-t border-white/10 py-4">
-                <dt className="text-sm text-white/65">{spec.label}</dt>
-                <dd className="text-right font-code text-lg font-black uppercase text-brand-soft">{spec.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        <section aria-labelledby="process-title" className="rounded-3xl border border-line bg-white p-7 sm:p-10">
-          <h3 id="process-title" className="font-display text-3xl text-ink">How it&apos;s made</h3>
-          <p className="mt-2 text-muted">Each bottle moves through these stations, in this order.</p>
-          <ol className="mt-10 grid gap-6 lg:grid-flow-col lg:auto-cols-fr lg:gap-x-0">
-            {line.process.map((step, i) => {
-              const last = i === line.process.length - 1;
-              return (
-                <li key={step} className="relative flex items-center gap-4 lg:flex-col lg:gap-3 lg:px-2 lg:text-center">
-                  {!last && (
-                    <span
-                      aria-hidden="true"
-                      className="belt absolute left-6 top-12 h-[calc(100%-1.5rem)] w-0.5 lg:left-1/2 lg:top-6 lg:h-0.5 lg:w-full"
-                    />
-                  )}
-                  <span
-                    className={`relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 font-code text-sm font-black ${
-                      last ? "border-juice bg-juice text-white" : "border-brand bg-white text-brand"
-                    }`}
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="font-semibold text-ink lg:text-sm">
-                    {step}
-                    {last && <span className="block text-sm font-normal text-muted">12 lab checks</span>}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
+        <AssociatedPartners partners={partnersByLine[line.id]} />
       </div>
     </div>
   );

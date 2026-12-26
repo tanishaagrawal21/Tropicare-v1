@@ -4,7 +4,7 @@ export const productionLines = [
   {
     id: "hot-fill",
     name: "Hot-fill chunk based juice line",
-    short: "Hot-fill juice",
+    short: "Hot-fill chunk based",
     summary:
       "Built for juices and drinks with or without chunks. Filling the drink hot keeps it shelf-stable after sealing.",
     goodFor: ["Real Fruit Pulp/Chunks", "Nata De Coco","Protein Water",  "Electrolyte and Vitamin Water", "RTD Iced and Herbal Tea"],
@@ -14,10 +14,10 @@ export const productionLines = [
     specs: [
       { label: "Filling method", value: "Hot fill" },
       { label: "Fill temperature", value: "XX °C" },
-      { label: "Chunk dosing", value: "Yes" },
+      { label: "Chunk dosing", value: "Up to 25%" },
       { label: "Container", value: "PET bottle" },
-      { label: "Output", value: "XX,XXX / hr" },
-      { label: "Closure", value: "XX mm cap" },
+      { label: "Max output", value: "50,000 L / day" },
+      { label: "Neck size", value: "28 mm" },
     ],
     process: [
       "Blending",
@@ -33,7 +33,7 @@ export const productionLines = [
   {
     id: "csd",
     name: "Carbonated soft drink line",
-    short: "Carbonated drinks",
+    short: "Carbonated beverages",
     summary:
       "Built for carbonated drinks. Filled under low temperature and controlled pressure, so the fizz stays in the bottle.",
     goodFor: ["Flavoured Sodas", "Energy drinks", "Tonic Water", "Sparkling Water"],
