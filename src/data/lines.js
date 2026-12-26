@@ -10,7 +10,7 @@ export const productionLines = [
     goodFor: ["Real Fruit Pulp/Chunks", "Nata De Coco","Protein Water",  "Electrolyte and Vitamin Water", "RTD Iced and Herbal Tea"],
     icon: "heat",
     look: { liquid: "#f2a33a", chunk: "#d9822b", chunks: true },
-    sizes: [200, 300, 1000],
+    sizes: [160, 250, 500, 1000],
     specs: [
       { label: "Filling method", value: "Hot fill" },
       { label: "Fill temperature", value: "XX °C" },
@@ -39,7 +39,7 @@ export const productionLines = [
     goodFor: ["Flavoured Sodas", "Energy drinks", "Tonic Water", "Sparkling Water"],
     icon: "fizz",
     look: { liquid: "#b6d65a", chunk: "#98bb3f", bubbles: true },
-    sizes: [250, 500, 750, 1250],
+    sizes: [160, 250, 500, 750, 1250],
     specs: [
       { label: "Filling method", value: "Counter-pressure" },
       { label: "Carbonation", value: "XX vol CO₂" },

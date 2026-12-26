@@ -4,11 +4,17 @@ import { useState } from "react";
 import Bottle from "@/components/illustrations/Bottle";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { partnersByLine } from "@/data/partners";
+import { formatSize } from "@/lib/format";
 import AssociatedPartners from "./AssociatedPartners";
+
+// Bottle heights scale with the cube root of volume, like real bottles do
+const sizeHeight = (ml, maxMl) => Math.round(170 * Math.cbrt(ml / maxMl));
 
 export default function LineExplorer({ lines }) {
   const [activeId, setActiveId] = useState(lines[0].id);
   const line = lines.find((l) => l.id === activeId);
+  const maxMl = Math.max(...line.sizes);
+  const minMl = Math.min(...line.sizes);
 
   // Arrow keys move between tabs, as screen-reader users expect
   const onKeyDown = (e) => {
@@ -85,6 +91,25 @@ export default function LineExplorer({ lines }) {
                 ))}
               </dl>
             </section>
+
+            <p className="mt-8 text-sm font-semibold text-ink">
+              Pack sizes, drawn to scale
+              <span className="font-normal text-muted"> · {formatSize(minMl)} to {formatSize(maxMl)}</span>
+            </p>
+            <ul className="mt-4 flex items-end gap-5 overflow-x-auto pb-1 sm:gap-8">
+              {line.sizes.map((ml) => (
+                <li key={ml} className="flex shrink-0 flex-col items-center gap-3">
+                  <Bottle
+                    id={`size-${line.id}-${ml}`}
+                    liquid={line.look.liquid}
+                    chunkColor={line.look.chunk}
+                    chunks={line.look.chunks}
+                    style={{ height: sizeHeight(ml, maxMl) }}
+                  />
+                  <span className="font-code text-sm font-black uppercase text-brand">{formatSize(ml)}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
