@@ -22,7 +22,7 @@ const ICONS = {
 
 export default function Capabilities() {
   return (
-    <section className="py-12 sm:py-14">
+    <section className="bg-mist py-12 sm:py-14">
       <Container>
         <SectionHeading
           eyebrow="Our lines"

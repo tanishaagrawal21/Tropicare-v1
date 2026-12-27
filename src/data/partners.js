@@ -30,6 +30,9 @@ const ishwari = {
   logo: "/partners/ishwari.png",
 };
 
+// Every partner once, for the logo band on the home page
+export const allPartners = [hilden, hilda, goma, ishwari];
+
 export const partnersByLine = {
   "hot-fill": [hilda, goma, ishwari],
   csd: [hilden, goma, ishwari],
