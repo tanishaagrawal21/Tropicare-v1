@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Container from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { qualityChecks } from "@/data/about";
@@ -14,11 +13,8 @@ export default function QualityReport() {
           </h2>
           <div className="mt-6 space-y-5 text-lg leading-relaxed text-muted">
             <p>Quality starts on the line: our machines control filling, sealing and coding for every bottle.</p>
-            <p>Then samples from each batch go to the lab for 12 checks. Only a batch that passes all 12 is released.</p>
+            <p>After filling, every batch is sampled and put through 12 lab checks, and it is released only when it passes all of them.</p>
           </div>
-          <Link href="/services" className="mt-8 inline-flex items-center gap-2 font-semibold text-brand transition-all hover:gap-3">
-            See how each line works <span aria-hidden="true">→</span>
-          </Link>
         </div>
 
         {/* Styled like the batch release report the lab signs off */}

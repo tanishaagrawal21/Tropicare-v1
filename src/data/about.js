@@ -9,8 +9,8 @@ export const whyChooseUs = [
     text: "We treat your recipe as our own responsibility, and we are here to build long-term partnerships, not one-off runs.",
   },
   {
-    title: "Quality, Assured",
-    text: "Every batch is lab tested before release, so what reaches your customers matches what you approved.",
+    title: "Machines we trust",
+    text: "Our lines run on equipment from leading manufacturers, so every fill is accurate, consistent and dependable, batch after batch.",
   },
 ];
 

@@ -10,7 +10,9 @@ export const productionLines = [
     goodFor: ["Real Fruit Pulp/Chunks", "Nata De Coco","Protein Water",  "Electrolyte and Vitamin Water", "RTD Iced and Herbal Tea"],
     icon: "heat",
     look: { liquid: "#b6d65a", chunk: "#98bb3f", chunks: true },
-    sizes: [160, 250, 500, 1000],
+    sizes: [250, 330, 500, 750],
+    customMinMl: 160, // smallest and largest pack we can customize to
+    customMaxMl: 1000,
     specs: [
       { label: "Filling method", value: "Hot fill" },
       { label: "Fill temperature", value: "XX °C" },
@@ -40,6 +42,8 @@ export const productionLines = [
     icon: "fizz",
     look: { liquid: "#f2a33a", chunk: "#d9822b", bubbles: true },
     sizes: [160, 250, 500, 750, 1250],
+    customMinMl: 160,
+    customMaxMl: 2000,
     specs: [
       { label: "Filling method", value: "Counter-pressure" },
       { label: "Carbonation", value: "XX vol CO₂" },

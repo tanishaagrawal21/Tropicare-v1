@@ -50,8 +50,8 @@ export default function Hero() {
             </div>
             <Bottle
               id="hero"
-              liquid="#b6d65a"
-              chunkColor="#98bb3f"
+              liquid="#f2a33a"
+              chunkColor="#d9822b"
               chunks
               animate
               onDark

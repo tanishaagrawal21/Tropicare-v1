@@ -8,17 +8,13 @@ import { formatSize } from "@/lib/format";
 import AssociatedPartners from "./AssociatedPartners";
 import SuitableProducts from "./SuitableProducts";
 
-// Largest pack we can customize to, shown next to the sizes drawn below
-const MAX_CUSTOM_ML = 2000;
-
 // Bottle heights scale with the cube root of volume, like real bottles do
-const sizeHeight = (ml, maxMl) => Math.round(170 * Math.cbrt(ml / maxMl));
+const sizeHeight = (ml, maxMl) => Math.round(153 * Math.cbrt(ml / maxMl));
 
 export default function LineExplorer({ lines }) {
   const [activeId, setActiveId] = useState(lines[0].id);
   const line = lines.find((l) => l.id === activeId);
   const maxMl = Math.max(...line.sizes);
-  const minMl = Math.min(...line.sizes);
 
   // Arrow keys move between tabs, as screen-reader users expect
   const onKeyDown = (e) => {
@@ -96,10 +92,10 @@ export default function LineExplorer({ lines }) {
               </dl>
             </section>
 
-            <p className="mt-8 text-base font-semibold text-ink">
+            <p className="mt-8 text-base font-normal text-muted">
               Pack size
-              <span className="font-normal text-muted">
-                {" "}· customizable from {formatSize(minMl)} up to {formatSize(MAX_CUSTOM_ML)}
+              <span className="font-semibold text-ink">
+                {" "}· Customizable from {formatSize(line.customMinMl)} up to {formatSize(line.customMaxMl)}
               </span>
             </p>
             <ul className="mt-4 flex items-end gap-5 overflow-x-auto pb-1 sm:gap-8">

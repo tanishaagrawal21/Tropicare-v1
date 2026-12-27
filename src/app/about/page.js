@@ -15,8 +15,8 @@ export default function AboutPage() {
     <main>
       <PageHeader
         eyebrow="About us"
-        title="Among the first in India to bottle fruit chunks."
-        intro="We make drinks for other brands, on our own lines, and test every batch before it leaves the plant."
+        title="Next generation bottling, built around your brand."
+        intro="Brand-new, fully automated, high-speed lines, with all the facilities your product needs under one roof."
       />
       <AboutStory />
       <QualityReport />
