@@ -6,6 +6,10 @@ import { Eyebrow } from "@/components/ui/SectionHeading";
 import { partnersByLine } from "@/data/partners";
 import { formatSize } from "@/lib/format";
 import AssociatedPartners from "./AssociatedPartners";
+import SuitableProducts from "./SuitableProducts";
+
+// Largest pack we can customize to, shown next to the sizes drawn below
+const MAX_CUSTOM_ML = 2000;
 
 // Bottle heights scale with the cube root of volume, like real bottles do
 const sizeHeight = (ml, maxMl) => Math.round(170 * Math.cbrt(ml / maxMl));
@@ -92,9 +96,11 @@ export default function LineExplorer({ lines }) {
               </dl>
             </section>
 
-            <p className="mt-8 text-sm font-semibold text-ink">
-              Pack sizes, drawn to scale
-              <span className="font-normal text-muted"> · {formatSize(minMl)} to {formatSize(maxMl)}</span>
+            <p className="mt-8 text-base font-semibold text-ink">
+              Pack size
+              <span className="font-normal text-muted">
+                {" "}· customizable from {formatSize(minMl)} up to {formatSize(MAX_CUSTOM_ML)}
+              </span>
             </p>
             <ul className="mt-4 flex items-end gap-5 overflow-x-auto pb-1 sm:gap-8">
               {line.sizes.map((ml) => (
@@ -113,6 +119,8 @@ export default function LineExplorer({ lines }) {
             </ul>
           </div>
         </div>
+
+        <SuitableProducts products={line.goodFor} accent={line.look.liquid} />
 
         <AssociatedPartners partners={partnersByLine[line.id]} />
       </div>

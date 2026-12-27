@@ -9,7 +9,7 @@ export const productionLines = [
       "Built for juices and drinks with or without chunks. Filling the drink hot keeps it shelf-stable after sealing.",
     goodFor: ["Real Fruit Pulp/Chunks", "Nata De Coco","Protein Water",  "Electrolyte and Vitamin Water", "RTD Iced and Herbal Tea"],
     icon: "heat",
-    look: { liquid: "#f2a33a", chunk: "#d9822b", chunks: true },
+    look: { liquid: "#b6d65a", chunk: "#98bb3f", chunks: true },
     sizes: [160, 250, 500, 1000],
     specs: [
       { label: "Filling method", value: "Hot fill" },
@@ -38,7 +38,7 @@ export const productionLines = [
       "Built for carbonated drinks. Filled under low temperature and controlled pressure, so the fizz stays in the bottle.",
     goodFor: ["Flavoured Sodas", "Energy drinks", "Tonic Water", "Sparkling Water","Prebiotic and Probiotic Sodas"],
     icon: "fizz",
-    look: { liquid: "#b6d65a", chunk: "#98bb3f", bubbles: true },
+    look: { liquid: "#f2a33a", chunk: "#d9822b", bubbles: true },
     sizes: [160, 250, 500, 750, 1250],
     specs: [
       { label: "Filling method", value: "Counter-pressure" },
