@@ -6,7 +6,7 @@ export default function AssociatedPartners({ partners }) {
 
   return (
     <div className="rounded-3xl border border-line bg-white p-7 sm:p-10">
-      <h2 className="font-display text-3xl text-ink">Associated partners</h2>
+      <h2 className="font-display text-3xl text-ink">Our trusted manufacturers</h2>
 
       {/* One partner per row, stacked vertically */}
       <ul className="mt-8 space-y-4">

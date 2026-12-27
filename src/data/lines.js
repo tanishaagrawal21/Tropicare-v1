@@ -36,7 +36,7 @@ export const productionLines = [
     short: "Carbonated beverages",
     summary:
       "Built for carbonated drinks. Filled under low temperature and controlled pressure, so the fizz stays in the bottle.",
-    goodFor: ["Flavoured Sodas", "Energy drinks", "Tonic Water", "Sparkling Water"],
+    goodFor: ["Flavoured Sodas", "Energy drinks", "Tonic Water", "Sparkling Water","Prebiotic and Probiotic Sodas"],
     icon: "fizz",
     look: { liquid: "#b6d65a", chunk: "#98bb3f", bubbles: true },
     sizes: [160, 250, 500, 750, 1250],

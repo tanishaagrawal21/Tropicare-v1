@@ -6,7 +6,7 @@ const hilden = {
   name: "Hilden Packaging Machines Pvt. Ltd.",
   service: "Filling and Packaging",
   praise: "Precise, consistent filling and clean, accurate labelling, so every bottle leaves our line looking and measuring the same.",
-  logo: "/partners/hilden-logo.jpg",
+  logo: "/partners/hilden-logo-2.jpg",
 };
 
 const hilda = {

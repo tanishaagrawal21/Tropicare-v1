@@ -9,7 +9,7 @@ export default function PartnersBand() {
     <section className="py-12 sm:py-14">
       <Container>
         <SectionHeading
-          eyebrow="Associated partners"
+          eyebrow="Our trusted manufacturers"
           eyebrowClassName="text-base [-webkit-text-stroke:0.7px]"
           title="Top-grade machinery, from India's leading makers."
           intro="Our lines run on equipment from trusted manufacturers, so every batch is filled with precision."
