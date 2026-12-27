@@ -33,6 +33,9 @@ export default function Hero() {
           </h1>
           <div className="mt-12 flex flex-wrap gap-3">
             <ButtonLink href="/contact">Get a quote</ButtonLink>
+            <ButtonLink href="/about" variant="outline">
+              More about us
+            </ButtonLink>
           </div>
         </div>
 
