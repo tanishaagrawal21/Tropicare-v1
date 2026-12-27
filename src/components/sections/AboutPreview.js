@@ -19,7 +19,12 @@ export default function AboutPreview() {
             Tropicare Beverages is a contract manufacturing company. Clients provide the recipe; we fill it for them on our
             <strong className="font-semibold text-ink"> brand-new, high-speed lines</strong>.
           </p>
-          <p>With advanced equipments, we can offer a versatile product range and customize formulations to suit your requirements.</p>
+          <p>
+            Our fully automated filling line runs with 
+            <strong className="font-semibold text-ink"> minimal human interference</strong>, so fills stay accurate and every batch matches
+            your approved sample.
+          </p>
+          <p>With advanced equipments, we can offer a versatile product portfolio and <strong className="font-semibold text-ink"> customize formulations </strong> to suit your requirements.</p>
           <Link href="/about" className="inline-flex items-center gap-2 font-semibold text-brand hover:gap-3 transition-all">
             More about us <span aria-hidden="true">→</span>
           </Link>
