@@ -5,7 +5,7 @@ import { Eyebrow } from "@/components/ui/SectionHeading";
 
 const BATCH = [
   { label: "Hygiene", value: "tick", delay: "2.6s" },
-  { label: "On time", value: "tick", delay: "3.1s" },
+  { label: "Precision filling", value: "tick", delay: "3.1s" },
   { label: "Lab checks", value: "12/12", delay: "3.6s" },
 ];
 
