@@ -31,7 +31,7 @@ export default function LineExplorer({ lines }) {
         role="tablist"
         aria-label="Production lines"
         onKeyDown={onKeyDown}
-        className="inline-flex flex-wrap gap-1 rounded-full border border-line bg-mist p-1.5"
+        className="flex w-full gap-1 rounded-full border border-line bg-mist p-1.5 sm:inline-flex sm:w-auto"
       >
         {lines.map((l) => {
           const selected = l.id === activeId;
@@ -45,7 +45,7 @@ export default function LineExplorer({ lines }) {
               aria-controls="line-panel"
               tabIndex={selected ? 0 : -1}
               onClick={() => setActiveId(l.id)}
-              className={`rounded-full px-5 py-2.5 text-[15px] font-semibold transition-colors sm:px-7 ${
+              className={`flex-1 rounded-full px-2 py-3 text-center text-[13px] font-semibold leading-tight transition-colors sm:flex-none sm:px-7 sm:text-[15px] ${
                 selected ? "bg-brand text-white shadow-md shadow-brand/20" : "text-muted hover:text-brand"
               }`}
             >
