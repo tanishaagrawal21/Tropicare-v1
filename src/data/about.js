@@ -28,12 +28,12 @@ export const qualityChecks = [
   "Brix (sugar level)",
   "pH",
   "Acidity",
-  "Colour & appearance",
-  "Taste & aroma",
+  "Colour & taste",
+  "Fill temperature",
   "Fill volume",
   "Cap torque & seal",
   "Leak test",
-  "Microbial test",
+  "Microbiological test",
   "Batch code & label",
 ];
 
