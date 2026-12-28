@@ -15,7 +15,7 @@ export const productionLines = [
     customMaxMl: 1000,
     specs: [
       { label: "Filling method", value: "Hot fill" },
-      { label: "Fill temperature", value: "XX °C" },
+      { label: "Pack Size", value: "160ml to 1L" },
       { label: "Chunk dosing", value: "Up to 25%" },
       { label: "Container", value: "PET bottle" },
       { label: "Max output", value: "50,000 L / day" },
@@ -46,11 +46,11 @@ export const productionLines = [
     customMaxMl: 2000,
     specs: [
       { label: "Filling method", value: "Counter-pressure" },
-      { label: "Carbonation", value: "XX vol CO₂" },
-      { label: "Fill temperature", value: "XX °C" },
+      { label: "Pack Size", value: "160ml to 2L" },
+      { label: "Fill temperature", value: "0–5 °C" },
       { label: "Container", value: "PET bottle" },
-      { label: "Output", value: "XX,XXX / hr" },
-      { label: "Closure", value: "XX mm cap" },
+      { label: "MaxOutput", value: "50,000 L / day" },
+      { label: "Neck size", value: "28 mm" },
     ],
     process: [
       "Water treatment",
