@@ -92,13 +92,7 @@ export default function LineExplorer({ lines }) {
               </dl>
             </section>
 
-            <p className="mt-8 text-base font-normal text-muted">
-              Pack size
-              <span className="font-semibold text-ink">
-                {" "}· Customizable from {formatSize(line.customMinMl)} up to {formatSize(line.customMaxMl)}
-              </span>
-            </p>
-            <ul className="mt-4 flex items-end gap-5 overflow-x-auto pb-1 sm:gap-8">
+            <ul className="mt-8 flex items-end gap-5 overflow-x-auto pb-1 sm:gap-8">
               {line.sizes.map((ml) => (
                 <li key={ml} className="flex shrink-0 flex-col items-center gap-3">
                   <Bottle
