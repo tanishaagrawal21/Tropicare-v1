@@ -1,6 +1,6 @@
 "use server";
 
-import { supabase } from "@/lib/supabase";
+import { getDb } from "@/lib/mongodb";
 
 const SUCCESS = "Thanks, we've received your enquiry. Our team will get back to you soon.";
 
@@ -30,15 +30,17 @@ export async function submitContact(prevState, formData) {
     return fail("Some fields are too long. Please shorten them and send again.");
   }
 
-  const { error } = await supabase.from("contact_submissions").insert({
-    name: values.name,
-    firm_name: values.firm,
-    email: values.email,
-    phone: values.phone || null,
-    message: values.message,
-  });
-
-  if (error) {
+  try {
+    const db = await getDb();
+    await db.collection("contact_submissions").insertOne({
+      name: values.name,
+      firmName: values.firm,
+      email: values.email,
+      phone: values.phone || null,
+      message: values.message,
+      createdAt: new Date(),
+    });
+  } catch (error) {
     console.error("Contact insert failed:", error.message);
     return fail("Your enquiry couldn't be sent. Please try again in a minute.");
   }

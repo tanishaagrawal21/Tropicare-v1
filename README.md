@@ -1,13 +1,13 @@
 # Tropicare
 
-Website for Tropicare beverages: company and product pages plus a contact form that saves enquiries to Supabase.
+Website for Tropicare beverages: company and product pages plus a contact form that saves enquiries to MongoDB.
 
 ## Stack
 
 - **Next.js 16** (App Router, JavaScript) – pages, SEO and server actions
 - **Tailwind CSS v4** – styling
-- **Supabase** (Postgres) – stores contact form enquiries
-- **Vercel** – hosting, plus a daily cron that keeps the free Supabase project awake
+- **MongoDB Atlas** – stores contact form enquiries
+- **Vercel** – hosting
 
 ## Project structure
 
@@ -20,7 +20,6 @@ src/
     products/           Product portfolio  (/products)
     about/              About Us  (/about)
     contact/            Contact page  (/contact)
-    api/keep-alive/     Daily cron endpoint  (/api/keep-alive)
   actions/              Server actions (code that runs on form submit)
   components/           Reusable UI pieces
     layout/             Header, NavMenu (active link + mobile menu), Footer
@@ -30,9 +29,8 @@ src/
     forms/              ContactForm
   config/site.js        Business name, description, nav links, contact details
   data/                 Production lines and product range content
-  lib/supabase.js       Server-only Supabase client
+  lib/mongodb.js        Server-only MongoDB connection
 public/                 Logo files and other static assets
-vercel.json             Cron schedule
 ```
 
 Where new things go:
@@ -52,35 +50,20 @@ Where new things go:
 ## Setup
 
 1. `npm install`
-2. Copy `.env.example` to `.env.local` and fill in the values (Supabase → Project Settings → API Keys).
+2. Create `.env.local` with `MONGODB_URI=` set to your MongoDB Atlas connection string (Atlas → Connect → Drivers).
 3. `npm run dev` and open http://localhost:3000
 
 ## Database
 
-Supabase table used by the contact form:
+The contact form saves each enquiry to the `contact_submissions` collection in the `tropicare` database. MongoDB creates both on the first submission, so there is nothing to set up.
 
-```sql
-create table public.contact_submissions (
-  id bigint generated always as identity primary key,
-  created_at timestamptz not null default now(),
-  name text not null,
-  firm_name text not null,
-  email text not null,
-  phone text,
-  message text not null
-);
+Each document looks like:
 
-alter table public.contact_submissions enable row level security;
+```json
+{ "name": "…", "firmName": "…", "email": "…", "phone": "…" , "message": "…", "createdAt": "<date>" }
 ```
 
-RLS is on with no policies, so only the server (using the secret key) can read or write it.
-
-Migration for databases created before `firm_name` existed (fills old rows with an empty value, then makes the column required for new rows):
-
-```sql
-alter table public.contact_submissions add column firm_name text not null default '';
-alter table public.contact_submissions alter column firm_name drop default;
-```
+On Vercel, add `MONGODB_URI` under Project Settings → Environment Variables, and in Atlas → Network Access allow Vercel to connect (Vercel's addresses change, so this usually means `0.0.0.0/0`; use a strong database password).
 
 ## Scripts
 
