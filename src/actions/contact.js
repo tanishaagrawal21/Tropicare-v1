@@ -1,5 +1,6 @@
 "use server";
 
+import { sendEnquiryEmail } from "@/lib/mail";
 import { getDb } from "@/lib/mongodb";
 
 const SUCCESS = "Thanks, we've received your enquiry. Our team will get back to you soon.";
@@ -43,6 +44,13 @@ export async function submitContact(prevState, formData) {
   } catch (error) {
     console.error("Contact insert failed:", error.message);
     return fail("Your enquiry couldn't be sent. Please try again in a minute.");
+  }
+
+  // The enquiry is already saved, so a failed alert email must not make the visitor see an error
+  try {
+    await sendEnquiryEmail(values);
+  } catch (error) {
+    console.error("Enquiry email failed:", error.message);
   }
 
   return { ok: true, message: SUCCESS };

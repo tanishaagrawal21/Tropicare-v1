@@ -51,6 +51,7 @@ Where new things go:
 
 1. `npm install`
 2. Create `.env.local` with `MONGODB_URI=` set to your MongoDB Atlas connection string (Atlas → Connect → Drivers).
+   To get an email for every enquiry, also add `GMAIL_USER` (the Gmail address that sends), `GMAIL_APP_PASSWORD` (a Google app password, not your normal password) and optionally `NOTIFY_EMAIL` (where alerts go; defaults to `GMAIL_USER`). Without them the form still saves enquiries and just skips the email.
 3. `npm run dev` and open http://localhost:3000
 
 ## Database
