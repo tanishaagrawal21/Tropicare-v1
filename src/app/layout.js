@@ -1,4 +1,5 @@
 import { Doto, Hanken_Grotesk, Rozha_One } from "next/font/google";
+import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import Header from "@/components/layout/Header";
@@ -21,6 +22,8 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${rozha.variable} ${hanken.variable} ${doto.variable} h-full antialiased`}
     >
+      {/* Only on the live site, so testing on localhost doesn't pollute the analytics */}
+      {process.env.NODE_ENV === "production" && <GoogleTagManager gtmId={siteConfig.gtmId} />}
       <body className="min-h-full flex flex-col">
         <Header />
         <div className="flex-1">{children}</div>
