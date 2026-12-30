@@ -1,6 +1,7 @@
 // Business info used across the site; edit here instead of in each page
 export const siteConfig = {
   name: "Tropicare",
+  url: "https://www.tropicarebeverages.com", // live address, used for the sitemap and robots.txt
   description:
     "Contract beverage manufacturer in Vadodara, India. Fully automated hot-fill and carbonated lines to bottle your recipe, from 160 ml to 2 L.",
   nav: [

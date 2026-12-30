@@ -10,6 +10,7 @@ const hanken = Hanken_Grotesk({ variable: "--font-hanken", subsets: ["latin"] })
 const doto = Doto({ variable: "--font-doto", weight: ["700", "900"], subsets: ["latin"] });
 
 export const metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: { default: `${siteConfig.name} Beverages`, template: `%s | ${siteConfig.name}` },
   description: siteConfig.description,
 };
