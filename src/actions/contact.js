@@ -53,5 +53,6 @@ export async function submitContact(prevState, formData) {
     console.error("Enquiry email failed:", error.message);
   }
 
-  return { ok: true, message: SUCCESS };
+  // sent: true marks a real, saved enquiry; the honeypot reply above has no sent flag, so bots never count as conversions
+  return { ok: true, sent: true, message: SUCCESS };
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
+import { toast } from "sonner";
 import { submitContact } from "@/actions/contact";
 
 const inputClass =
@@ -24,6 +25,17 @@ export default function ContactForm() {
   // Refill fields after a failed send; React resets the form to these defaults
   const v = state?.values ?? {};
 
+  // Success pop-up (Sonner) plus the tracking signal for Google Tag Manager
+  useEffect(() => {
+    if (!state?.ok) return;
+    toast.success("Enquiry submitted", { description: state.message, duration: 6000 });
+    // Tells Google Tag Manager a real enquiry was sent (used for Google Ads conversion tracking)
+    if (state.sent) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: "enquiry_submitted" });
+    }
+  }, [state]);
+
   return (
     <form action={formAction} className="grid gap-5 sm:grid-cols-2">
       <Field label="Your name" name="name" autoComplete="name" maxLength={100} defaultValue={v.name} />
@@ -44,14 +56,8 @@ export default function ContactForm() {
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
       <div aria-live="polite" className="sm:col-span-2 empty:hidden">
-        {state && (
-          <p
-            className={`rounded-2xl px-5 py-4 text-[15px] font-medium ${
-              state.ok ? "bg-brand-soft text-brand" : "bg-red-50 text-red-700"
-            }`}
-          >
-            {state.message}
-          </p>
+        {state && !state.ok && (
+          <p className="rounded-2xl bg-red-50 px-5 py-4 text-[15px] font-medium text-red-700">{state.message}</p>
         )}
       </div>
 

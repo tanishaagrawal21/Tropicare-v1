@@ -1,5 +1,6 @@
 import { Doto, Hanken_Grotesk, Rozha_One } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
+import { Toaster } from "sonner";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import Header from "@/components/layout/Header";
@@ -28,6 +29,7 @@ export default function RootLayout({ children }) {
         <Header />
         <div className="flex-1">{children}</div>
         <Footer />
+        <Toaster position="bottom-right" richColors closeButton />
       </body>
     </html>
   );
