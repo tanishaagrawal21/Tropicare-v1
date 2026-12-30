@@ -2,7 +2,7 @@
 export const siteConfig = {
   name: "Tropicare",
   description:
-    "Tropicare Beverages is a beverage co-packer in India for chunk-based drinks, juices and carbonated soft drinks.",
+    "Contract beverage manufacturer in Vadodara, India. Fully automated hot-fill and carbonated lines to bottle your recipe, from 160 ml to 2 L.",
   nav: [
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
